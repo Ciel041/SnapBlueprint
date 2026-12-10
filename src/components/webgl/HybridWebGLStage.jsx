@@ -31,9 +31,9 @@ export default function HybridWebGLStage({ variant = 'login', splineUrl = '' }) 
                 null
               ) : (
                 <Canvas
-                  dpr={[1, 1.5]}
+                  dpr={[1, 1.25]}
                   camera={{ position: [0, 0, 7], fov: 38 }}
-                  gl={{ alpha: true, antialias: true }}
+                  gl={{ alpha: true, antialias: true, powerPreference: 'high-performance', stencil: false }}
                   eventSource={eventTarget}
                   eventPrefix="client"
                 >

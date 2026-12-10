@@ -1,27 +1,34 @@
 import { Canvas } from '@react-three/fiber';
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { memo, Suspense, useEffect, useRef, useState } from 'react';
 import WebGLErrorBoundary, { useReducedMotionPref } from './WebGLErrorBoundary.jsx';
 
 /**
- * Shared R3F Canvas wrapper with ErrorBoundary, Suspense, dpr cap, and viewport pause.
+ * High-performance R3F Canvas wrapper: lazy-mounts below-fold scenes, pauses offscreen
+ * rendering via frameloop="demand", caps DPR, and honors prefers-reduced-motion.
  */
-export default function LazyCanvas({
+function LazyCanvas({
   camera = { position: [0, 0, 6.5], fov: 40 },
   ambientMotion = true,
   interactive = false,
+  eager = false,
   fallback = null,
   children,
 }) {
   const reducedMotion = useReducedMotionPref();
   const hostRef = useRef(null);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(eager);
+  const [mounted, setMounted] = useState(eager);
 
   useEffect(() => {
     const el = hostRef.current;
     if (!el || typeof IntersectionObserver !== 'function') return undefined;
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
-      { rootMargin: '200px' },
+      ([entry]) => {
+        const visible = Boolean(entry?.isIntersecting);
+        setInView(visible);
+        if (visible) setMounted(true);
+      },
+      { rootMargin: '280px 0px' },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -35,21 +42,32 @@ export default function LazyCanvas({
 
   return (
     <div ref={hostRef} style={{ width: '100%', height: '100%' }}>
-      <WebGLErrorBoundary fallback={fallback}>
-        <Suspense fallback={fallback}>
-          <Canvas
-            dpr={[1, 1.5]}
-            frameloop={inView && ambientMotion ? 'always' : 'demand'}
-            camera={camera}
-            gl={{ alpha: true, antialias: true }}
-            eventSource={eventTarget}
-            eventPrefix={interactive ? undefined : 'client'}
-            style={{ width: '100%', height: '100%', pointerEvents: interactive ? 'auto' : 'none' }}
-          >
-            {children}
-          </Canvas>
-        </Suspense>
-      </WebGLErrorBoundary>
+      {mounted ? (
+        <WebGLErrorBoundary fallback={fallback}>
+          <Suspense fallback={fallback}>
+            <Canvas
+              dpr={[1, 1.25]}
+              frameloop={inView && ambientMotion ? 'always' : 'demand'}
+              camera={camera}
+              gl={{
+                alpha: true,
+                antialias: true,
+                powerPreference: 'high-performance',
+                stencil: false,
+              }}
+              eventSource={eventTarget}
+              eventPrefix={interactive ? undefined : 'client'}
+              style={{ width: '100%', height: '100%', pointerEvents: interactive ? 'auto' : 'none' }}
+            >
+              {children}
+            </Canvas>
+          </Suspense>
+        </WebGLErrorBoundary>
+      ) : (
+        fallback
+      )}
     </div>
   );
 }
+
+export default memo(LazyCanvas);

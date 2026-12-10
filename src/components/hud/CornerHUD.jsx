@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Layers } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -13,12 +12,12 @@ function formatIstClock() {
     }).format(new Date());
     return `${formatted}, IST`;
   } catch {
-    return '22:00, IST';
+    return '17:55, IST';
   }
 }
 
 /**
- * Fixed 4-corner Studio HUD with live IST clock, sine-wave 3D toggle, and Menu triggers.
+ * Fixed 4-corner Studio HUD with live IST clock, 3D motion toggle, and Menu triggers.
  */
 export default function CornerHUD({
   menuOpen = false,
@@ -56,13 +55,11 @@ export default function CornerHUD({
             aria-pressed={ambientMotion}
           >
             <svg width="18" height="14" viewBox="0 0 24 14" fill="none" aria-hidden="true">
-              <motion.path
-                d={ambientMotion ? 'M1 7 Q 4 1, 7 7 T 13 7 T 19 7 T 23 7' : 'M1 7 L 23 7'}
-                stroke="#FFFFFF"
+              <path
+                d={ambientMotion ? 'M2 7 Q 5 1, 8 7 T 14 7 T 20 7 L 22 7' : 'M2 7 L 22 7'}
+                stroke={ambientMotion ? '#FFFFFF' : '#FF4D1A'}
                 strokeWidth="2"
                 strokeLinecap="round"
-                animate={ambientMotion ? { pathOffset: [0, 1] } : undefined}
-                transition={ambientMotion ? { repeat: Infinity, duration: 2.2, ease: 'linear' } : undefined}
               />
             </svg>
           </button>

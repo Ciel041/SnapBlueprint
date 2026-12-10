@@ -52,7 +52,7 @@ export default function MacropadFooterSection({ ambientMotion = true, onTriggerK
                       key={key.id}
                       type="button"
                       className="studio-pill-cta"
-                      style={key.id === 'start' ? { background: 'var(--studio-orange)', color: '#FFFFFF' } : undefined}
+                      style={key.id === 'start' ? { background: 'var(--studio-orange)', color: '#0A0A0A' } : undefined}
                       onClick={() => onTriggerKey?.(key.id)}
                     >
                       {key.label}
@@ -72,7 +72,7 @@ export default function MacropadFooterSection({ ambientMotion = true, onTriggerK
               key={key.id}
               type="button"
               className="studio-pill-cta"
-              style={key.id === 'start' ? { background: 'var(--studio-orange)', color: '#FFFFFF' } : undefined}
+              style={key.id === 'start' ? { background: 'var(--studio-orange)', color: '#0A0A0A' } : undefined}
               onClick={() => onTriggerKey?.(key.id)}
             >
               {key.label}
