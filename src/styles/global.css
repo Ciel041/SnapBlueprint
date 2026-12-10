@@ -1,4 +1,4 @@
-/* === Base Reset & Typography === */
+/* === Base Reset, Browser Surfaces & Typography === */
 *,
 *::before,
 *::after {
@@ -15,22 +15,49 @@ body {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.5;
+  caret-color: var(--c-cobalt);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--c-cobalt);
+  color: var(--c-paper-bright);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--c-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 18, 22, 0.24);
+  border-radius: 999px;
+  border: 2px solid var(--c-paper);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-cobalt);
 }
 
 a {
   color: inherit;
   text-decoration: none;
+  text-underline-offset: 3px;
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--c-cobalt);
   outline-offset: 2px;
 }
 
@@ -68,9 +95,10 @@ input {
 }
 
 .sb-logo__wordmark {
+  font-family: var(--font-outline);
   font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -90,7 +118,7 @@ input {
 /* === Card Primitive === */
 .sb-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-ink);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
@@ -119,6 +147,7 @@ input {
   font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .sb-badge__dot {
@@ -163,14 +192,20 @@ input {
   border-radius: var(--radius-md);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--transition-fast),
-    border-color var(--transition-fast), color var(--transition-fast),
+  transition: transform 140ms var(--ease-out),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
     box-shadow var(--transition-fast);
   white-space: nowrap;
 }
 
+.sb-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
 .sb-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -198,11 +233,25 @@ input {
 
 .sb-btn--primary {
   background-color: var(--accent-primary);
-  color: #FFFFFF;
+  color: var(--c-paper-bright);
 }
 
-.sb-btn--primary:hover:not(:disabled) {
-  background-color: var(--accent-hover);
+@media (hover: hover) and (pointer: fine) {
+  .sb-btn--primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .sb-btn--secondary:hover:not(:disabled) {
+    background-color: var(--bg-canvas);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  .sb-btn--ghost:hover:not(:disabled) {
+    background-color: var(--bg-surface-muted);
+    color: var(--text-primary);
+  }
 }
 
 .sb-btn--secondary {
@@ -211,19 +260,9 @@ input {
   border-color: var(--border-subtle);
 }
 
-.sb-btn--secondary:hover:not(:disabled) {
-  background-color: var(--bg-canvas);
-  border-color: var(--border-strong);
-}
-
 .sb-btn--ghost {
   background-color: transparent;
   color: var(--text-secondary);
-}
-
-.sb-btn--ghost:hover:not(:disabled) {
-  background-color: var(--bg-surface-muted);
-  color: var(--text-primary);
 }
 
 /* === Dashboard Shell === */
@@ -360,12 +399,16 @@ input {
   font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform 140ms var(--ease-out);
 }
 
 .sb-collapse-btn:hover {
   background-color: var(--bg-surface-muted);
   color: var(--text-primary);
+}
+
+.sb-collapse-btn:active {
+  transform: scale(0.97);
 }
 
 .sb-shell.is-collapsed .sb-collapse-btn__label {
@@ -390,7 +433,9 @@ input {
   top: 0;
   z-index: 20;
   height: var(--topbar-height);
-  background-color: var(--bg-surface);
+  background-color: rgba(250, 247, 241, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-subtle);
   padding: 0 28px;
   display: flex;
@@ -421,9 +466,10 @@ input {
 
 .sb-topbar__title {
   margin: 0;
+  font-family: var(--font-outline);
   font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -444,7 +490,7 @@ input {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform 140ms var(--ease-out);
 }
 
 .sb-user-trigger:hover {
@@ -452,12 +498,16 @@ input {
   border-color: var(--border-strong);
 }
 
+.sb-user-trigger:active {
+  transform: scale(0.97);
+}
+
 .sb-avatar {
   width: 30px;
   height: 30px;
   border-radius: 50%;
   background-color: var(--accent-primary);
-  color: #FFFFFF;
+  color: var(--c-paper-bright);
   font-size: 0.75rem;
   font-weight: 700;
   display: inline-flex;
@@ -483,6 +533,7 @@ input {
   box-shadow: var(--shadow-dropdown);
   padding: 12px;
   z-index: 30;
+  transform-origin: top right;
 }
 
 .sb-user-dropdown__meta {
@@ -507,12 +558,12 @@ input {
 .sb-user-dropdown__logout {
   width: 100%;
   justify-content: flex-start;
-  color: var(--status-rose-text);
+  color: var(--c-ink);
 }
 
 .sb-user-dropdown__logout:hover:not(:disabled) {
-  background-color: var(--status-rose-bg);
-  color: var(--status-rose-text);
+  background-color: var(--c-ink);
+  color: var(--c-paper-bright);
 }
 
 .sb-main {
@@ -537,7 +588,7 @@ input {
 
 .sb-login-card {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   max-width: 440px;
 }
@@ -580,7 +631,7 @@ input {
 .sb-segmented__btn.is-active {
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 1px 4px rgba(17, 18, 22, 0.08);
 }
 
 .sb-form {
@@ -649,9 +700,12 @@ input {
 }
 
 .sb-error-text {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--status-rose-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--c-paper-bright);
+  background-color: var(--c-ink);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
 }
 
 .sb-divider {
@@ -678,7 +732,7 @@ input {
   gap: 10px;
 }
 
-/* === Phase 1 Placeholder Views === */
+/* === Shared Stack & Stat Helpers === */
 .sb-page-stack {
   display: flex;
   flex-direction: column;
@@ -722,6 +776,7 @@ input {
   margin: 8px 0 12px;
   font-size: 1.5rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
@@ -763,7 +818,7 @@ input {
     position: fixed;
     inset: 0;
     z-index: 35;
-    background-color: rgba(15, 23, 42, 0.35);
+    background-color: rgba(17, 18, 22, 0.36);
   }
 
   .sb-sidebar,
@@ -800,7 +855,7 @@ input {
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
     background-color: var(--bg-surface);
-    color: var(--text-secondary);
+    color: var(--text-primary);
     cursor: pointer;
   }
 
@@ -826,10 +881,6 @@ input {
   }
 
   .sb-main {
-    padding: 20px 16px;
-  }
-
-  .sb-demo-grid {
-    grid-template-columns: 1fr;
+    padding: 16px;
   }
 }

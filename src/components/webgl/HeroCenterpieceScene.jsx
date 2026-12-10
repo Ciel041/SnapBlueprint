@@ -2,6 +2,11 @@ import { Edges, RoundedBox } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import {
+  getBlueprintDraftTexture,
+  getCarbonMatteBump,
+  getPaperGrainBump,
+} from '../../utils/webglTextures.js';
 
 function createSoftShadowTexture() {
   const canvas = document.createElement('canvas');
@@ -9,125 +14,154 @@ function createSoftShadowTexture() {
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
   const grad = ctx.createRadialGradient(128, 128, 12, 128, 128, 124);
-  grad.addColorStop(0, 'rgba(10, 10, 10, 0.22)');
-  grad.addColorStop(0.55, 'rgba(10, 10, 10, 0.08)');
-  grad.addColorStop(1, 'rgba(10, 10, 10, 0)');
+  grad.addColorStop(0, 'rgba(17, 18, 22, 0.28)');
+  grad.addColorStop(0.55, 'rgba(17, 18, 22, 0.1)');
+  grad.addColorStop(1, 'rgba(17, 18, 22, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 256);
   return new THREE.CanvasTexture(canvas);
 }
 
 /**
- * Section 1 centerpiece: Isometric 3-layer Exploded Website Engine sculpture
- * (Ink chassis -> Cobalt blueprint grid -> White porcelain UI -> Signal Orange snap cursor).
+ * Section 1 Huge Subject centerpiece: Oversized 3-Color Exploded Blueprint Monolith
+ * rendered with physical carbon, cyanotype blueprint, and cotton paper textures.
  */
 export default function HeroCenterpieceScene() {
   const rootRef = useRef(null);
   const blueprintRef = useRef(null);
   const uiLayerRef = useRef(null);
   const cursorRef = useRef(null);
+
   const shadowTex = useMemo(() => createSoftShadowTexture(), []);
+  const paperBump = useMemo(() => getPaperGrainBump(), []);
+  const carbonBump = useMemo(() => getCarbonMatteBump(), []);
+  const blueprintMap = useMemo(() => getBlueprintDraftTexture(), []);
 
   useFrame((state, delta) => {
-    const dt = Math.min(1, delta * 5.5);
+    const dt = Math.min(1, delta * 5.2);
     const px = state.pointer.x;
     const py = state.pointer.y;
     const t = state.clock.elapsedTime;
 
     if (rootRef.current) {
-      rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, -0.6 + px * 0.24, dt);
-      rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, 0.28 + -py * 0.14, dt);
-      rootRef.current.position.y = 0.1 + Math.sin(t * 1.35) * 0.05;
+      rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, -0.52 + px * 0.26, dt);
+      rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, 0.24 - py * 0.15, dt);
+      rootRef.current.position.y = 0.08 + Math.sin(t * 1.25) * 0.06;
     }
     if (blueprintRef.current) {
-      blueprintRef.current.position.x = THREE.MathUtils.lerp(blueprintRef.current.position.x, -0.02 + px * 0.08, dt);
+      blueprintRef.current.position.x = THREE.MathUtils.lerp(blueprintRef.current.position.x, -0.02 + px * 0.1, dt);
     }
     if (uiLayerRef.current) {
-      uiLayerRef.current.position.x = THREE.MathUtils.lerp(uiLayerRef.current.position.x, 0.24 + px * 0.16, dt);
-      uiLayerRef.current.position.y = THREE.MathUtils.lerp(uiLayerRef.current.position.y, -0.14 + py * 0.1, dt);
+      uiLayerRef.current.position.x = THREE.MathUtils.lerp(uiLayerRef.current.position.x, 0.26 + px * 0.18, dt);
+      uiLayerRef.current.position.y = THREE.MathUtils.lerp(uiLayerRef.current.position.y, -0.14 + py * 0.11, dt);
     }
     if (cursorRef.current) {
-      cursorRef.current.position.y = 0.56 + Math.cos(t * 1.7) * 0.06;
-      cursorRef.current.rotation.z = -0.55 + Math.sin(t * 1.1) * 0.08;
+      cursorRef.current.position.y = 0.62 + Math.cos(t * 1.6) * 0.07;
+      cursorRef.current.rotation.z = -0.52 + Math.sin(t * 1.1) * 0.08;
     }
   });
 
   return (
     <>
-      <ambientLight intensity={1.15} />
-      <directionalLight position={[4, 7, 7]} intensity={1.75} color="#FFFFFF" />
-      <directionalLight position={[-5, 3, 4]} intensity={0.85} color="#DBEAFE" />
-      <directionalLight position={[0, -4, 3]} intensity={0.45} color="#FFF7ED" />
+      <ambientLight intensity={1.05} />
+      <directionalLight position={[4, 7, 7]} intensity={1.85} color="#FAF7F1" />
+      <directionalLight position={[-5, 3, 4]} intensity={0.9} color="#0047FF" />
+      <directionalLight position={[0, -4, 3]} intensity={0.45} color="#F2ECE1" />
 
-      <group ref={rootRef} position={[0.24, 0.1, 0]} rotation={[0.28, -0.6, 0.08]} scale={0.86}>
-        {/* Layer 1: Ink Black Architectural Base Chassis */}
-        <RoundedBox args={[2.35, 1.56, 0.11]} radius={0.08} smoothness={4} position={[-0.36, 0.22, -0.7]}>
-          <meshStandardMaterial color="#0A0A0A" roughness={0.38} metalness={0.22} />
+      <group ref={rootRef} position={[0.16, 0.08, 0]} rotation={[0.24, -0.52, 0.06]} scale={1.12}>
+        {/* Layer 1: Matte Carbon Architectural Base Chassis */}
+        <RoundedBox args={[2.45, 1.62, 0.14]} radius={0.08} smoothness={4} position={[-0.38, 0.22, -0.74]}>
+          <meshStandardMaterial
+            color="#111216"
+            roughness={0.78}
+            metalness={0.14}
+            bumpMap={carbonBump}
+            bumpScale={0.035}
+          />
         </RoundedBox>
 
-        {/* Layer 2: Electric Cobalt Blueprint Wireframe Plate */}
+        {/* Layer 2: Tactile Cyanotype Blueprint Drafting Plate */}
         <group ref={blueprintRef} position={[-0.04, 0.04, -0.1]}>
-          <RoundedBox args={[2.3, 1.5, 0.07]} radius={0.07} smoothness={4}>
-            <meshStandardMaterial color="#0055FF" roughness={0.25} metalness={0.08} />
-            <Edges threshold={15} color="#FFFFFF" />
+          <RoundedBox args={[2.38, 1.56, 0.08]} radius={0.07} smoothness={4}>
+            <meshStandardMaterial
+              map={blueprintMap}
+              roughness={0.62}
+              metalness={0.05}
+              bumpMap={paperBump}
+              bumpScale={0.02}
+            />
+            <Edges threshold={15} color="#F2ECE1" />
           </RoundedBox>
-          <RoundedBox args={[1.95, 0.17, 0.04]} radius={0.02} position={[0, 0.48, 0.05]}>
-            <meshStandardMaterial color="#FFFFFF" roughness={0.3} />
+          <RoundedBox args={[2.0, 0.17, 0.045]} radius={0.02} position={[0, 0.5, 0.055]}>
+            <meshStandardMaterial color="#F2ECE1" roughness={0.72} bumpMap={paperBump} bumpScale={0.018} />
           </RoundedBox>
-          {[-0.64, 0, 0.64].map((x) => (
-            <RoundedBox key={x} args={[0.56, 0.54, 0.04]} radius={0.03} position={[x, -0.24, 0.05]}>
-              <meshStandardMaterial color="#DBEAFE" roughness={0.3} />
+          {[-0.66, 0, 0.66].map((x) => (
+            <RoundedBox key={x} args={[0.58, 0.56, 0.045]} radius={0.03} position={[x, -0.24, 0.055]}>
+              <meshStandardMaterial color="#F2ECE1" roughness={0.74} bumpMap={paperBump} bumpScale={0.02} />
+              <Edges threshold={15} color="#111216" />
             </RoundedBox>
           ))}
         </group>
 
-        {/* Layer 3: Crisp Porcelain White Live UI Window */}
-        <group ref={uiLayerRef} position={[0.24, -0.14, 0.54]}>
-          <RoundedBox args={[2.16, 1.38, 0.08]} radius={0.07} smoothness={4}>
-            <meshStandardMaterial color="#FFFFFF" emissive="#FFFFFF" emissiveIntensity={0.14} roughness={0.3} />
-            <Edges threshold={15} color="#0A0A0A" />
+        {/* Layer 3: Heavy Cotton Paper Live UI Frame */}
+        <group ref={uiLayerRef} position={[0.26, -0.14, 0.56]}>
+          <RoundedBox args={[2.22, 1.42, 0.09]} radius={0.07} smoothness={4}>
+            <meshStandardMaterial
+              color="#F2ECE1"
+              roughness={0.76}
+              metalness={0.02}
+              bumpMap={paperBump}
+              bumpScale={0.026}
+            />
+            <Edges threshold={15} color="#111216" />
           </RoundedBox>
-          <RoundedBox args={[2.16, 0.21, 0.09]} radius={0.03} position={[0, 0.58, 0.005]}>
-            <meshStandardMaterial color="#0A0A0A" roughness={0.35} />
+          <RoundedBox args={[2.22, 0.22, 0.098]} radius={0.03} position={[0, 0.6, 0.005]}>
+            <meshStandardMaterial
+              color="#111216"
+              roughness={0.72}
+              bumpMap={carbonBump}
+              bumpScale={0.025}
+            />
           </RoundedBox>
-          {['#FF4D1A', '#F59E0B', '#10B981'].map((dotColor, idx) => (
-            <mesh key={dotColor} position={[-0.88 + idx * 0.11, 0.58, 0.06]}>
-              <sphereGeometry args={[0.034, 14, 14]} />
-              <meshStandardMaterial color={dotColor} roughness={0.25} />
+          {['#0047FF', '#F2ECE1', '#F2ECE1'].map((dotColor, idx) => (
+            <mesh key={idx} position={[-0.9 + idx * 0.12, 0.6, 0.065]}>
+              <sphereGeometry args={[0.036, 14, 14]} />
+              <meshStandardMaterial color={dotColor} roughness={0.4} />
             </mesh>
           ))}
-          <RoundedBox args={[1.0, 0.4, 0.04]} radius={0.04} position={[-0.42, 0.14, 0.05]}>
-            <meshStandardMaterial color="#F7F3EA" roughness={0.4} />
-            <Edges threshold={15} color="#0A0A0A" />
+          <RoundedBox args={[1.04, 0.42, 0.045]} radius={0.04} position={[-0.42, 0.14, 0.055]}>
+            <meshStandardMaterial color="#FAF7F1" roughness={0.75} bumpMap={paperBump} bumpScale={0.02} />
+            <Edges threshold={15} color="#111216" />
           </RoundedBox>
-          <RoundedBox args={[0.68, 0.19, 0.05]} radius={0.04} position={[0.52, 0.22, 0.06]}>
-            <meshStandardMaterial color="#0055FF" roughness={0.25} />
+          <RoundedBox args={[0.7, 0.21, 0.055]} radius={0.04} position={[0.54, 0.22, 0.065]}>
+            <meshStandardMaterial color="#0047FF" roughness={0.55} bumpMap={paperBump} bumpScale={0.015} />
+            <Edges threshold={15} color="#111216" />
           </RoundedBox>
-          {[-0.6, 0, 0.6].map((x) => (
-            <RoundedBox key={x} args={[0.52, 0.36, 0.035]} radius={0.03} position={[x, -0.34, 0.05]}>
-              <meshStandardMaterial color="#EFE9DC" roughness={0.45} />
-              <Edges threshold={15} color="#0A0A0A" />
+          {[-0.62, 0, 0.62].map((x) => (
+            <RoundedBox key={x} args={[0.54, 0.38, 0.04]} radius={0.03} position={[x, -0.34, 0.055]}>
+              <meshStandardMaterial color="#E5DEC9" roughness={0.8} bumpMap={paperBump} bumpScale={0.024} />
+              <Edges threshold={15} color="#111216" />
             </RoundedBox>
           ))}
         </group>
 
-        {/* Sculpted 3D Signal Orange Snap Cursor + Capture Ring */}
-        <group ref={cursorRef} position={[1.38, 0.56, 0.84]} rotation={[0.2, 0.1, -0.58]}>
+        {/* Sculpted Blueprint Cobalt Snap Cursor + Ink Calibration Ring */}
+        <group ref={cursorRef} position={[1.44, 0.62, 0.88]} rotation={[0.2, 0.1, -0.54]}>
           <mesh>
-            <coneGeometry args={[0.16, 0.42, 4]} />
-            <meshStandardMaterial color="#FF4D1A" roughness={0.24} metalness={0.1} />
-            <Edges threshold={1} color="#0A0A0A" />
+            <coneGeometry args={[0.18, 0.46, 4]} />
+            <meshStandardMaterial color="#0047FF" roughness={0.48} metalness={0.08} bumpMap={paperBump} bumpScale={0.02} />
+            <Edges threshold={1} color="#111216" />
           </mesh>
         </group>
 
-        <mesh position={[-1.34, -0.52, 0.46]} rotation={[0.4, 0.3, 0]}>
-          <torusGeometry args={[0.22, 0.055, 16, 36]} />
-          <meshStandardMaterial color="#0055FF" roughness={0.25} metalness={0.12} />
+        <mesh position={[-1.4, -0.56, 0.48]} rotation={[0.42, 0.32, 0]}>
+          <torusGeometry args={[0.25, 0.065, 16, 36]} />
+          <meshStandardMaterial color="#111216" roughness={0.72} metalness={0.14} bumpMap={carbonBump} bumpScale={0.03} />
         </mesh>
       </group>
 
-      {/* Smooth radial studio ground shadow (zero FBO cost) */}
-      <mesh position={[0.2, -1.28, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[2.6, 1.3, 1]}>
+      {/* Smooth radial studio ground shadow */}
+      <mesh position={[0.15, -1.48, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[3.0, 1.45, 1]}>
         <planeGeometry args={[1.4, 1.4]} />
         <meshBasicMaterial map={shadowTex} transparent depthWrite={false} />
       </mesh>

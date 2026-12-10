@@ -51,7 +51,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="sb-login-page hybrid-stage-wrapper">
+    <div className="sb-login-page hybrid-stage-wrapper tex-paper">
       <HybridWebGLStage variant="login" />
       <SectionDepthTransition className="sb-login-card hybrid-foreground" style={{ margin: '0 auto' }}>
         <Card padding="lg" className="surface-glass-white">

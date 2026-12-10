@@ -31,11 +31,11 @@ export const WEEKLY_ACTIVITY = [
 ];
 
 export const PROJECT_BREAKDOWN = [
-  { id: 'link-in-bio', name: 'Link-in-Bio', completed: 215, color: '#2563EB' },
-  { id: 'portfolio', name: 'Personal Portfolio', completed: 168, color: '#10B981' },
-  { id: 'saas-landing', name: 'SaaS Landing Page', completed: 102, color: '#6366F1' },
-  { id: 'local-cafe', name: 'Local Café', completed: 63, color: '#F59E0B' },
-  { id: 'screenshot-ai', name: 'Screenshot AI', completed: 344, color: '#0EA5E9' },
+  { id: 'screenshot-ai', name: 'Screenshot AI', completed: 344, color: '#0047FF' },
+  { id: 'link-in-bio', name: 'Link-in-Bio', completed: 215, color: '#111216' },
+  { id: 'portfolio', name: 'Personal Portfolio', completed: 168, color: '#3B73FF' },
+  { id: 'saas-landing', name: 'SaaS Landing Page', completed: 102, color: '#4B4E5A' },
+  { id: 'local-cafe', name: 'Local Café', completed: 63, color: '#9EB8FF' },
 ];
 
 export const INITIAL_LEARNER_ACTIVITY = [

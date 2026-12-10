@@ -14,13 +14,13 @@ const QUICK_KEYS = [
 ];
 
 /**
- * Section 5: Interactive 3D mechanical macropad desk footer with retro LCD readout.
+ * Section 5: Interactive 3D mechanical macropad desk footer in strict Paper, Ink & Cobalt.
  */
 export default function MacropadFooterSection({ ambientMotion = true, onTriggerKey }) {
   const [hoverMessage, setHoverMessage] = useState('READY // HOVER ANY KEYCAP OR PRESS START');
 
   return (
-    <footer className="studio-section studio-section--cream studio-macropad" aria-label="Interactive Macropad Desk">
+    <footer className="studio-section studio-section--cream tex-paper studio-macropad" aria-label="Interactive Macropad Desk">
       <div className="studio-macropad__inner">
         <div className="studio-macropad__bar">
           <div>
@@ -42,7 +42,7 @@ export default function MacropadFooterSection({ ambientMotion = true, onTriggerK
           <LazyCanvas
             interactive
             ambientMotion={ambientMotion}
-            camera={{ position: [0, 1.45, 5.2], fov: 40 }}
+            camera={{ position: [0, 1.42, 5.05], fov: 40 }}
             fallback={
               <div style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'center', height: '100%' }}>
                 <div className="studio-pixel-copy">2D Macropad Fallback (Reduced Motion)</div>
@@ -51,8 +51,7 @@ export default function MacropadFooterSection({ ambientMotion = true, onTriggerK
                     <button
                       key={key.id}
                       type="button"
-                      className="studio-pill-cta"
-                      style={key.id === 'start' ? { background: 'var(--studio-orange)', color: '#0A0A0A' } : undefined}
+                      className={`studio-pill-cta ${key.id === 'start' ? 'studio-pill-cta--cobalt' : ''}`}
                       onClick={() => onTriggerKey?.(key.id)}
                     >
                       {key.label}
@@ -71,8 +70,7 @@ export default function MacropadFooterSection({ ambientMotion = true, onTriggerK
             <button
               key={key.id}
               type="button"
-              className="studio-pill-cta"
-              style={key.id === 'start' ? { background: 'var(--studio-orange)', color: '#0A0A0A' } : undefined}
+              className={`studio-pill-cta ${key.id === 'start' ? 'studio-pill-cta--cobalt' : ''}`}
               onClick={() => onTriggerKey?.(key.id)}
             >
               {key.label}

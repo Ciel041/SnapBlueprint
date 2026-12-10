@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { lazy } from 'react';
 import LazyCanvas from '../webgl/LazyCanvas.jsx';
@@ -22,29 +21,29 @@ const ENGINE_ROWS = [
 ];
 
 /**
- * Section 2: Dual tilted white capability cards over 3D matte-black monoliths on cobalt.
+ * Section 2: Level architectural paper cards over oversized matte-carbon monoliths on Cobalt blueprint stock.
  */
 export default function MonolithCardsSection({ ambientMotion = true, onTriggerAction }) {
   return (
     <section
       id="blueprints"
-      className="studio-section studio-section--cobalt studio-monoliths"
+      className="studio-section studio-section--cobalt tex-blueprint studio-monoliths"
       aria-label="Starter blueprints and AI snap capabilities"
     >
+      <div className="studio-monoliths__watermark" aria-hidden="true">
+        BUILD BY DESIGN
+      </div>
+
       <div className="studio-canvas-layer">
-        <LazyCanvas ambientMotion={ambientMotion} camera={{ position: [0, 0, 6.8], fov: 40 }}>
+        <LazyCanvas ambientMotion={ambientMotion} camera={{ position: [0, 0, 6.4], fov: 40 }}>
           <MonolithScene />
         </LazyCanvas>
       </div>
 
       <div className="studio-tilted-grid">
-        <motion.div
-          className="studio-tilted-card"
-          initial={{ rotate: -3 }}
-          whileHover={{ rotate: 0, y: -6 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div className="studio-tilted-card tex-card-paper">
           <h2 className="studio-card-pixel-title">STARTER BLUEPRINTS</h2>
+          <div className="tex-halftone-strip tex-halftone-strip--cobalt" style={{ marginBottom: 12 }} />
           <div>
             {STARTER_ROWS.map((row) => (
               <button
@@ -58,15 +57,11 @@ export default function MonolithCardsSection({ ambientMotion = true, onTriggerAc
               </button>
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="studio-tilted-card"
-          initial={{ rotate: 2.5 }}
-          whileHover={{ rotate: 0, y: -6 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div className="studio-tilted-card tex-card-paper">
           <h2 className="studio-card-pixel-title">AI SNAP ENGINE</h2>
+          <div className="tex-halftone-strip" style={{ marginBottom: 12 }} />
           <div>
             {ENGINE_ROWS.map((row) => (
               <button
@@ -80,7 +75,7 @@ export default function MonolithCardsSection({ ambientMotion = true, onTriggerAc
               </button>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

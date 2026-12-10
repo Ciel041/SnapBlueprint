@@ -5,7 +5,8 @@ const HeroCenterpieceScene = lazy(() => import('../webgl/HeroCenterpieceScene.js
 const GRID_CELLS = Array.from({ length: 160 }, (_, idx) => idx);
 
 /**
- * Section 1: Zero-rerender blueprint grid, bold hollow Syne type, and 3D exploded UI centerpiece.
+ * Section 1: 3-Color Poster Hero — Cotton paper grain, huge stacked display subject,
+ * interactive cobalt drafting grid, and oversized 3D exploded blueprint centerpiece.
  */
 export default function HeroBlueprintSection({ ambientMotion = true, onDemoUser, onDemoAdmin }) {
   const sectionRef = useRef(null);
@@ -52,7 +53,7 @@ export default function HeroBlueprintSection({ ambientMotion = true, onDemoUser,
   return (
     <section
       ref={sectionRef}
-      className="studio-section studio-section--cream studio-hero"
+      className="studio-section studio-section--cream tex-paper studio-hero"
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -68,36 +69,52 @@ export default function HeroBlueprintSection({ ambientMotion = true, onDemoUser,
         <span ref={coordRef}>+ 0, 0</span>
       </div>
 
-      <div className="studio-hero__outline-wrap">
-        <h1 className="studio-hero__outline">
+      <div className="studio-hero__poster-wrap studio-enter">
+        <h1 className="studio-hero__poster">
           SNAP
-          <br />
-          BLUEPRINT
+          <span className="studio-hero__poster-accent">BLUEPRINT</span>
         </h1>
       </div>
 
       <div className="studio-canvas-layer">
-        <LazyCanvas eager ambientMotion={ambientMotion} camera={{ position: [0, 0, 5.1], fov: 36 }}>
+        <LazyCanvas eager ambientMotion={ambientMotion} camera={{ position: [0, 0, 4.75], fov: 36 }}>
           <HeroCenterpieceScene />
         </LazyCanvas>
       </div>
 
-      <div className="studio-hero__editorial">
-        <p className="studio-pixel-copy">
-          interactive platform specialized in step-by-step web design &amp; AI screenshot building
-        </p>
-        <div className="studio-rule" />
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <button type="button" className="studio-pill-cta" onClick={onDemoUser}>
-            DEMO USER LOGIN
-          </button>
-          <button
-            type="button"
-            className="studio-pill-cta studio-pill-cta--ink"
-            onClick={onDemoAdmin}
-          >
-            DEMO ADMIN LOGIN
-          </button>
+      <div className="studio-hero__bottom">
+        <div className="studio-hero__editorial tex-card-paper studio-enter studio-enter--d1">
+          <p className="studio-pixel-copy">
+            Turn any screenshot or starter template into a step-by-step website inside a live preview workspace.
+          </p>
+          <div className="studio-rule" />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <button type="button" className="studio-pill-cta studio-pill-cta--cobalt" onClick={onDemoUser}>
+              TRY DEMO LEARNER
+            </button>
+            <button
+              type="button"
+              className="studio-pill-cta studio-pill-cta--ink"
+              onClick={onDemoAdmin}
+            >
+              OPEN ADMIN CONSOLE
+            </button>
+          </div>
+        </div>
+
+        <div className="studio-palette-bar studio-enter studio-enter--d2" aria-label="3-color design palette">
+          <span className="studio-palette-chip">
+            <span className="studio-palette-swatch" style={{ background: '#F2ECE1' }} />
+            PAPER
+          </span>
+          <span className="studio-palette-chip">
+            <span className="studio-palette-swatch" style={{ background: '#111216' }} />
+            INK
+          </span>
+          <span className="studio-palette-chip">
+            <span className="studio-palette-swatch" style={{ background: '#0047FF' }} />
+            COBALT
+          </span>
         </div>
       </div>
     </section>

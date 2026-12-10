@@ -4,7 +4,7 @@ const VALID_VARIANTS = new Set(['primary', 'secondary', 'ghost']);
 const VALID_SIZES = new Set(['sm', 'md', 'lg']);
 
 /**
- * Tactile action button with Framer Motion tap feedback.
+ * Tactile action button with responsive 0.97 press scale.
  */
 export default function Button({
   variant = 'primary',
@@ -33,8 +33,8 @@ export default function Button({
       type={type}
       disabled={disabled}
       className={classes}
-      whileTap={disabled ? undefined : { scale: 0.98 }}
-      transition={{ duration: 0.1 }}
+      whileTap={disabled ? undefined : { scale: 0.97 }}
+      transition={{ duration: 0.12, ease: [0.23, 1, 0.32, 1] }}
       {...rest}
     >
       {children}

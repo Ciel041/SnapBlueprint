@@ -37,7 +37,7 @@ function ChartTooltip({ active, payload, label }) {
 }
 
 /**
- * Weekly completed steps AreaChart with gradient fill and animated range toggle.
+ * Weekly completed steps AreaChart styled in the 3-color Cobalt/Ink/Paper palette.
  */
 export default function ProgressChart({ data = WEEKLY_ACTIVITY }) {
   const [range, setRange] = useState('7w');
@@ -82,31 +82,31 @@ export default function ProgressChart({ data = WEEKLY_ACTIVITY }) {
           <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>
             <defs>
               <linearGradient id="sbStepsGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#0055FF" stopOpacity={0.22} />
-                <stop offset="95%" stopColor="#0055FF" stopOpacity={0.01} />
+                <stop offset="5%" stopColor="#0047FF" stopOpacity={0.24} />
+                <stop offset="95%" stopColor="#0047FF" stopOpacity={0.02} />
               </linearGradient>
             </defs>
-            <CartesianGrid vertical={false} stroke="#EFE9DC" />
+            <CartesianGrid vertical={false} stroke="#E5DEC9" />
             <XAxis
               dataKey="week"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#78736A', fontSize: 12 }}
+              tick={{ fill: '#666872', fontSize: 12 }}
               dy={8}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#78736A', fontSize: 12 }}
+              tick={{ fill: '#666872', fontSize: 12 }}
             />
             <Tooltip content={<ChartTooltip />} />
             <Area
               type="monotone"
               dataKey="stepsCompleted"
-              stroke="#0055FF"
+              stroke="#0047FF"
               strokeWidth={2.5}
               fill="url(#sbStepsGradient)"
-              activeDot={{ r: 5, fill: '#FF4D1A', stroke: '#FFFFFF', strokeWidth: 2 }}
+              activeDot={{ r: 5, fill: '#111216', stroke: '#F2ECE1', strokeWidth: 2 }}
             />
           </AreaChart>
         </ResponsiveContainer>

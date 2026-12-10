@@ -7,7 +7,7 @@ import LazyCanvas from '../webgl/LazyCanvas.jsx';
 const DeskCoderScene = lazy(() => import('../webgl/DeskCoderScene.jsx'));
 
 /**
- * Section 3: Cobalt blueprint index overlapped by 3D isometric desk coder.
+ * Section 3: Matte Carbon Ink blueprint index overlapped by oversized 3D desk coder.
  */
 export default function BlueprintIndexSection({ ambientMotion = true, onOpenProject }) {
   const { customProjects } = useProjectProgress();
@@ -16,13 +16,17 @@ export default function BlueprintIndexSection({ ambientMotion = true, onOpenProj
 
   return (
     <section
-      className="studio-section studio-section--cobalt studio-index"
+      className="studio-section studio-section--ink tex-ink-matte studio-index"
       aria-label="Latest Blueprints Index"
     >
       <div className="studio-index__top">
-        <h2 className="studio-index__heading">LATEST BLUEPRINTS ↙</h2>
+        <h2 className="studio-index__heading">
+          LATEST
+          <br />
+          <span className="studio-index__heading-accent">BLUEPRINTS</span> ↙
+        </h2>
         <div className="studio-canvas-layer">
-          <LazyCanvas ambientMotion={ambientMotion} camera={{ position: [0, 0.6, 5.5], fov: 40 }}>
+          <LazyCanvas ambientMotion={ambientMotion} camera={{ position: [0, 0.55, 5.2], fov: 40 }}>
             <DeskCoderScene />
           </LazyCanvas>
         </div>
@@ -41,11 +45,11 @@ export default function BlueprintIndexSection({ ambientMotion = true, onOpenProj
               onMouseLeave={() => setHoveredId(null)}
               onClick={() => onOpenProject?.(project.id)}
             >
-              <span style={{ fontWeight: 700, fontSize: '1.05rem' }}>{project.projectTitle}</span>
-              <span style={{ fontFamily: 'var(--font-hud)', fontSize: 12, opacity: 0.9 }}>
+              <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>{project.projectTitle}</span>
+              <span style={{ fontFamily: 'var(--font-hud)', fontSize: 12, opacity: 0.85 }}>
                 {project.source === 'screenshot-ai' ? 'Screenshot AI' : project.detectedType} · {project.difficulty}
               </span>
-              <span style={{ fontFamily: 'var(--font-pixel)', fontSize: '1rem' }}>
+              <span style={{ fontFamily: 'var(--font-hud)', fontSize: '0.85rem', fontWeight: 700 }}>
                 {project.steps?.length || 5} STEPS
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>

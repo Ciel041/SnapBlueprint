@@ -14,7 +14,7 @@ import '../styles/dashboard.css';
 import '../styles/hybrid3d.css';
 
 /**
- * Learner Gallery page with Hybrid WebGL hero backdrop, AI Snap Mode, and 3D Menu Orb.
+ * Learner Gallery page with 3-color Paper/Cobalt/Ink WebGL hero, AI Snap Mode, and 3D Menu Orb.
  */
 export default function LearnGalleryPage() {
   const [uploaderOpen, setUploaderOpen] = useState(false);
@@ -40,16 +40,12 @@ export default function LearnGalleryPage() {
   return (
     <div className="sb-gallery-page">
       <section
-        className="sb-gallery-hero hybrid-stage-wrapper"
-        style={{ backgroundColor: '#F8FAFC' }}
+        className="sb-gallery-hero hybrid-stage-wrapper tex-paper"
         aria-label="Blueprint starter hero"
       >
         <HybridWebGLStage variant="hero" />
 
         <div className="sb-gallery-hero__content hybrid-foreground">
-          <Badge variant="accent" dot>
-            Step-by-Step Website Builder
-          </Badge>
           <h2 className="sb-gallery-hero__title">
             Upload a Screenshot or Pick a Blueprint
           </h2>
@@ -61,10 +57,10 @@ export default function LearnGalleryPage() {
         <div className="sb-gallery-hero__actions hybrid-foreground">
           <Button variant="primary" size="lg" onClick={() => setUploaderOpen(true)}>
             <Camera size={17} />
-            <span>Snap a Website (Upload Screenshot)</span>
+            <span>Snap a Website</span>
           </Button>
           <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-            Supports PNG, JPG, WEBP &amp; instant Sample Screenshots
+            PNG, JPG, WEBP &amp; instant Sample Screenshots
           </span>
         </div>
       </section>

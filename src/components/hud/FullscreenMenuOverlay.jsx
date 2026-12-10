@@ -13,7 +13,7 @@ const MENU_ITEMS = [
 ];
 
 /**
- * Full-screen frosted cream overlay with giant pixel navigation links.
+ * Full-screen textured paper overlay with giant poster navigation links.
  */
 export default function FullscreenMenuOverlay({
   isOpen = false,
@@ -37,7 +37,7 @@ export default function FullscreenMenuOverlay({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="studio-menu-overlay"
+          className="studio-menu-overlay tex-paper"
           role="dialog"
           aria-modal="true"
           aria-label="Studio navigation menu"
@@ -67,12 +67,12 @@ export default function FullscreenMenuOverlay({
             </nav>
 
             <motion.aside
-              className="studio-menu-aside"
+              className="studio-menu-aside tex-card-paper"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28, delay: 0.12 }}
             >
-              <div style={{ fontFamily: 'var(--font-hud)', fontSize: 11, color: 'var(--studio-orange)', fontWeight: 700, marginBottom: 8 }}>
+              <div style={{ fontFamily: 'var(--font-hud)', fontSize: 11, color: 'var(--c-cobalt)', fontWeight: 700, marginBottom: 8 }}>
                 SNAPBLUEPRINT ENGINE
               </div>
               <p className="studio-pixel-copy" style={{ marginBottom: 14 }}>{TAGLINE}</p>
@@ -80,14 +80,14 @@ export default function FullscreenMenuOverlay({
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
                 {MENU_ITEMS.map((item) => (
                   <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                    <strong style={{ color: 'var(--studio-ink)' }}>{item.label}</strong>
+                    <strong style={{ color: 'var(--c-ink)' }}>{item.label}</strong>
                     <span>{item.desc}</span>
                   </div>
                 ))}
               </div>
               <button
                 type="button"
-                className="studio-pill-cta"
+                className="studio-pill-cta studio-pill-cta--cobalt"
                 style={{ marginTop: 16 }}
                 onClick={() => { onClose?.(); onSelect?.('workspace'); }}
               >

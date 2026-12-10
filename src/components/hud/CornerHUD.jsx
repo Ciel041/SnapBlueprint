@@ -17,7 +17,7 @@ function formatIstClock() {
 }
 
 /**
- * Fixed 4-corner Studio HUD with live IST clock, 3D motion toggle, and Menu triggers.
+ * Fixed 4-corner 3-Color Studio HUD with live IST clock, 3D motion toggle, and Menu triggers.
  */
 export default function CornerHUD({
   menuOpen = false,
@@ -43,7 +43,7 @@ export default function CornerHUD({
 
         <div className="studio-hud__center">
           <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Layers size={16} strokeWidth={2.3} style={{ color: 'var(--studio-cobalt)' }} />
+            <Layers size={16} strokeWidth={2.4} style={{ color: 'var(--c-cobalt)' }} />
             <span className="studio-hud__wordmark">SnapBlueprint</span>
           </Link>
           <button
@@ -57,7 +57,7 @@ export default function CornerHUD({
             <svg width="18" height="14" viewBox="0 0 24 14" fill="none" aria-hidden="true">
               <path
                 d={ambientMotion ? 'M2 7 Q 5 1, 8 7 T 14 7 T 20 7 L 22 7' : 'M2 7 L 22 7'}
-                stroke={ambientMotion ? '#FFFFFF' : '#FF4D1A'}
+                stroke={ambientMotion ? '#F2ECE1' : '#0047FF'}
                 strokeWidth="2"
                 strokeLinecap="round"
               />

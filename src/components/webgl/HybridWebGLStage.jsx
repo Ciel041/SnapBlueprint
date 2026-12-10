@@ -53,15 +53,15 @@ export default function HybridWebGLStage({ variant = 'login', splineUrl = '' }) 
             width="96%"
             height="90%"
             fill="none"
-            stroke="#CBD5E1"
+            stroke="rgba(17, 18, 22, 0.14)"
             strokeWidth="1"
             strokeDasharray="4 6"
             strokeOpacity="0.6"
           />
           {MARKS.map(({ x, y }) => (
             <svg key={`${x}-${y}`} x={x} y={y} width="16" height="16" viewBox="-8 -8 16 16" overflow="visible">
-              <line x1="-6" y1="0" x2="6" y2="0" stroke="#94A3B8" strokeWidth="1.2" />
-              <line x1="0" y1="-6" x2="0" y2="6" stroke="#94A3B8" strokeWidth="1.2" />
+              <line x1="-6" y1="0" x2="6" y2="0" stroke="rgba(17, 18, 22, 0.28)" strokeWidth="1.2" />
+              <line x1="0" y1="-6" x2="0" y2="6" stroke="rgba(17, 18, 22, 0.28)" strokeWidth="1.2" />
             </svg>
           ))}
         </svg>
