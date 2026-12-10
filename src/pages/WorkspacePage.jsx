@@ -102,8 +102,8 @@ export default function WorkspacePage() {
           </Badge>
         </div>
 
-        <Button variant="ghost" size="sm" onClick={() => navigate(user ? '/learn/follow-ups' : '/follow-ups')}>
-          <ListChecks size={14} /><span>My Follow-Up List</span>
+        <Button variant="ghost" size="sm" onClick={() => navigate(user ? '/learn' : '/')}>
+          <ListChecks size={14} /><span>My Back to Studio</span>
         </Button>
       </div>
 

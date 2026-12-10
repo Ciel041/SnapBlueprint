@@ -52,7 +52,7 @@ export default function AdminDashboardPage() {
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => navigate('/admin/follow-ups')}
+            onClick={() => navigate('/')}
           >
             <span>View All Follow-Ups</span>
             <ArrowRight size={14} />

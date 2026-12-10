@@ -6,7 +6,6 @@ import {
   Home,
   LayoutDashboard,
   LayoutGrid,
-  ListChecks,
   X,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
@@ -16,17 +15,14 @@ const NAV_BY_ROLE = {
   admin: [
     { to: '/', label: 'Studio Home', icon: Home, end: true },
     { to: '/admin', label: 'Dashboard Overview', icon: LayoutDashboard, end: true },
-    { to: '/admin/follow-ups', label: 'Follow-Up List', icon: ListChecks },
   ],
   user: [
     { to: '/', label: 'Studio Home', icon: Home, end: true },
     { to: '/learn', label: 'Blueprint Gallery', icon: LayoutGrid, end: true },
-    { to: '/learn/follow-ups', label: 'My Follow-Up List', icon: ListChecks },
   ],
   guest: [
     { to: '/', label: 'Studio Home', icon: Home, end: true },
     { to: '/workspace/link-in-bio', label: 'Coding Workspace', icon: Code2 },
-    { to: '/follow-ups', label: 'Follow-Up List', icon: ListChecks },
   ],
 };
 
@@ -51,7 +47,7 @@ export default function Sidebar({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             onClick={onCloseMobile}
             aria-hidden="true"
           />
@@ -86,21 +82,10 @@ export default function Sidebar({
                 `sb-nav-link ${isActive ? 'is-active' : ''}`.trim()
               }
             >
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavPill"
-                      className="sb-nav-link__pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <span className="sb-nav-link__content">
-                    <Icon size={18} strokeWidth={2} />
-                    <span className="sb-nav-link__label">{label}</span>
-                  </span>
-                </>
-              )}
+              <span className="sb-nav-link__content">
+                <Icon size={18} strokeWidth={2} />
+                <span className="sb-nav-link__label">{label}</span>
+              </span>
             </NavLink>
           ))}
         </nav>

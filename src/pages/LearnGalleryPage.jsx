@@ -93,7 +93,7 @@ export default function LearnGalleryPage() {
 
       <Interactive3DMenuOrb
         onSnapScreenshot={() => setUploaderOpen(true)}
-        onOpenFollowUps={() => navigate('/learn/follow-ups')}
+        onOpenFollowUps={() => navigate('/')}
         onResetFilters={resetFilters}
       />
 

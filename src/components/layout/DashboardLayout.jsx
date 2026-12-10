@@ -8,10 +8,7 @@ import Topbar from './Topbar.jsx';
 
 const ROUTE_TITLES = {
   '/admin': 'Dashboard Overview',
-  '/admin/follow-ups': 'Follow-Up List',
   '/learn': 'Blueprint Gallery',
-  '/learn/follow-ups': 'My Follow-Up List',
-  '/follow-ups': 'My Follow-Up List',
 };
 
 /**

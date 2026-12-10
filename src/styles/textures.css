@@ -1,77 +1,59 @@
-/* === Physical Texture System (Cotton Paper, Cyanotype Blueprint, Matte Carbon) === */
+/* ==========================================================================
+   Chapter 2 — Playful Design Zero-Lag Surface Patterns
+   Pure CSS radial dot-grids (zero SVG feTurbulence filters = 60/120fps scroll)
+   ========================================================================== */
 
-.tex-paper,
-.tex-blueprint,
+/* 1. Warm Cream Playful Dot-Grid Canvas */
+.tex-paper {
+  background-color: var(--c-paper);
+  background-image: radial-gradient(rgba(24, 24, 27, 0.13) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* 2. Crisp Playful Card Surface */
+.tex-card-paper {
+  background-color: var(--c-paper-bright);
+  border: 2px solid var(--c-ink);
+}
+
+/* 3. Vibrant Cobalt / Accent Blueprint Playground */
+.tex-blueprint {
+  background-color: var(--c-cobalt);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+}
+
+/* 4. Playful Espresso Dark Arcade Surface */
 .tex-ink-matte {
-  position: relative;
-  isolation: isolate;
+  background-color: var(--c-ink);
+  background-image: radial-gradient(rgba(255, 210, 63, 0.16) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
 }
 
-/* Tactile heavy cotton drafting paper grain */
-.tex-paper::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.42;
-  mix-blend-mode: multiply;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(
-      0deg,
-      rgba(17, 18, 22, 0.018) 0px,
-      rgba(17, 18, 22, 0.018) 1px,
-      transparent 1px,
-      transparent 4px
-    );
-}
-
-/* Cyanotype blueprint vellum with fine drafting fiber & hairline ticks */
-.tex-blueprint::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.46;
-  mix-blend-mode: soft-light;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.42'/%3E%3C/svg%3E"),
-    linear-gradient(to right, rgba(242, 236, 225, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 236, 225, 0.14) 1px, transparent 1px);
-  background-size: 240px 240px, 48px 48px, 48px 48px;
-}
-
-/* Pressed matte carbon concrete / dark cardstock grain */
-.tex-ink-matte::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.34;
-  mix-blend-mode: screen;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)' opacity='0.24'/%3E%3C/svg%3E");
-}
-
-/* Subtle risograph halftone dot band for tactile card edges */
+/* 5. Tactile Playful Divider Strip */
 .tex-halftone-strip {
-  height: 10px;
-  width: 100%;
-  background-image: radial-gradient(var(--c-ink) 1.2px, transparent 1.2px);
-  background-size: 6px 6px;
-  opacity: 0.28;
+  height: 8px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--play-sunny),
+    var(--play-sunny) 8px,
+    var(--c-ink) 8px,
+    var(--c-ink) 12px
+  );
+  opacity: 0.9;
 }
 
 .tex-halftone-strip--cobalt {
-  background-image: radial-gradient(var(--c-cobalt) 1.3px, transparent 1.3px);
-  opacity: 0.45;
-}
-
-/* Tactile paper grain on interior cards */
-.tex-card-paper {
-  background-color: var(--c-paper-bright);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.06'/%3E%3C/svg%3E");
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--c-cobalt),
+    var(--c-cobalt) 8px,
+    var(--play-tangerine) 8px,
+    var(--play-tangerine) 16px
+  );
+  opacity: 0.95;
 }

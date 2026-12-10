@@ -1,114 +1,84 @@
 import * as THREE from 'three';
 
-let cachedPaperBump = null;
-let cachedBlueprintMap = null;
-let cachedCarbonBump = null;
+const cache = new Map();
 
-function createNoiseCanvas(size, contrast, base) {
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  const img = ctx.createImageData(size, size);
-  const data = img.data;
-
-  // Deterministic pseudo-random tactile grain (zero runtime jitter)
-  let seed = 1337;
-  for (let i = 0; i < data.length; i += 4) {
-    seed = (seed * 16807) % 2147483647;
-    const n = (seed / 2147483647 - 0.5) * contrast;
-    const v = Math.max(0, Math.min(255, Math.round(base + n)));
-    data[i] = v;
-    data[i + 1] = v;
-    data[i + 2] = v;
-    data[i + 3] = 255;
-  }
-  ctx.putImageData(img, 0, 0);
-  return canvas;
+function getCached(key, factory) {
+  if (typeof document === 'undefined') return null;
+  if (cache.has(key)) return cache.get(key);
+  const tex = factory();
+  cache.set(key, tex);
+  return tex;
 }
 
 /**
- * Pressed cotton paper / matte plaster bump texture for light 3D surfaces.
+ * Ultra-lightweight 128x128 cached procedural textures (<1ms generation).
  */
 export function getPaperGrainBump() {
-  if (cachedPaperBump) return cachedPaperBump;
-  const canvas = createNoiseCanvas(256, 70, 140);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(2, 2);
-  cachedPaperBump = tex;
-  return tex;
+  return getCached('paperGrainBump', () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 128;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#E8E4DA';
+    ctx.fillRect(0, 0, 128, 128);
+    ctx.fillStyle = 'rgba(24, 24, 27, 0.08)';
+    for (let y = 4; y < 128; y += 16) {
+      for (let x = 4; x < 128; x += 16) {
+        ctx.fillRect(x, y, 2, 2);
+      }
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 3);
+    return tex;
+  });
 }
 
-/**
- * Coarse matte carbon / concrete grain bump texture for dark 3D monoliths & frames.
- */
 export function getCarbonMatteBump() {
-  if (cachedCarbonBump) return cachedCarbonBump;
-  const canvas = createNoiseCanvas(256, 110, 128);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(3, 3);
-  cachedCarbonBump = tex;
-  return tex;
+  return getCached('carbonMatteBump', () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 128;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#787880';
+    ctx.fillRect(0, 0, 128, 128);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+    for (let i = 0; i < 160; i += 1) {
+      ctx.fillRect((i * 37) % 128, (i * 53) % 128, 2, 2);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(4, 4);
+    return tex;
+  });
 }
 
-/**
- * Electric Cobalt cyanotype blueprint drafting texture with tactile grain + hairline grid.
- */
 export function getBlueprintDraftTexture() {
-  if (cachedBlueprintMap) return cachedBlueprintMap;
-  const size = 512;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = '#0047FF';
-  ctx.fillRect(0, 0, size, size);
-
-  // Fine drafting grid lines in warm paper cream
-  ctx.strokeStyle = 'rgba(242, 236, 225, 0.22)';
-  ctx.lineWidth = 1;
-  const step = 32;
-  for (let p = 0; p <= size; p += step) {
-    ctx.beginPath();
-    ctx.moveTo(p, 0);
-    ctx.lineTo(p, size);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(0, p);
-    ctx.lineTo(size, p);
-    ctx.stroke();
-  }
-
-  // Registration crosses
-  ctx.strokeStyle = 'rgba(242, 236, 225, 0.55)';
-  ctx.lineWidth = 1.5;
-  for (let x = 64; x < size; x += 128) {
-    for (let y = 64; y < size; y += 128) {
+  return getCached('blueprintDraftTexture', () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 128;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#2563EB';
+    ctx.fillRect(0, 0, 128, 128);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 128; i += 32) {
       ctx.beginPath();
-      ctx.moveTo(x - 6, y);
-      ctx.lineTo(x + 6, y);
-      ctx.moveTo(x, y - 6);
-      ctx.lineTo(x, y + 6);
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, 128);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, i);
+      ctx.lineTo(128, i);
       ctx.stroke();
     }
-  }
-
-  // Subtle paper fiber grain over blueprint
-  const noise = createNoiseCanvas(256, 48, 128);
-  ctx.globalAlpha = 0.14;
-  ctx.drawImage(noise, 0, 0, size, size);
-  ctx.globalAlpha = 1;
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.anisotropy = 4;
-  cachedBlueprintMap = tex;
-  return tex;
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  });
 }

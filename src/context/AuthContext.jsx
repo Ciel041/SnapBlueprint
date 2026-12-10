@@ -4,19 +4,17 @@ import { getItem, removeItem, setItem } from '../services/storageService.js';
 
 const AuthContext = createContext(null);
 
-const DEMO_ACCOUNTS = {
-  admin: {
-    id: 'demo-admin',
-    name: 'Demo Admin',
-    email: 'admin@snapblueprint.dev',
-    role: 'admin',
-  },
-  user: {
-    id: 'demo-user',
-    name: 'Demo User',
-    email: 'learner@snapblueprint.dev',
-    role: 'user',
-  },
+/**
+ * Password required for Admin console access.
+ * Change this value to customize your admin password.
+ */
+export const ADMIN_ACCESS_PASSWORD = 'admin2026';
+
+const DEMO_USER_ACCOUNT = {
+  id: 'demo-user',
+  name: 'Demo Learner',
+  email: 'learner@snapblueprint.dev',
+  role: 'user',
 };
 
 function normalizeRole(role) {
@@ -48,7 +46,7 @@ function readInitialUser() {
 }
 
 /**
- * Provides authenticated user state and session actions persisted to localStorage.
+ * Provides authenticated user state with password-protected Admin access.
  */
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(readInitialUser);
@@ -61,18 +59,23 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(
     (email, password, role = 'user') => {
+      const targetRole = normalizeRole(role);
       const cleanEmail = String(email || '').trim().toLowerCase();
       if (!/\S+@\S+\.\S+/.test(cleanEmail)) {
         throw new Error('Please enter a valid email address.');
       }
-      if (String(password || '').length < 6) {
+      if (targetRole === 'admin') {
+        if (String(password || '') !== ADMIN_ACCESS_PASSWORD) {
+          throw new Error('Incorrect admin password. Access denied.');
+        }
+      } else if (String(password || '').length < 6) {
         throw new Error('Password must be at least 6 characters.');
       }
       return persistUser({
         id: `usr-${Date.now()}`,
-        name: nameFromEmail(cleanEmail),
+        name: targetRole === 'admin' ? 'Admin' : nameFromEmail(cleanEmail),
         email: cleanEmail,
-        role: normalizeRole(role),
+        role: targetRole,
       });
     },
     [persistUser],
@@ -80,6 +83,7 @@ export function AuthProvider({ children }) {
 
   const signup = useCallback(
     (name, email, password, role = 'user') => {
+      const targetRole = normalizeRole(role);
       const cleanName = String(name || '').trim();
       const cleanEmail = String(email || '').trim().toLowerCase();
       if (cleanName.length < 2) {
@@ -88,14 +92,18 @@ export function AuthProvider({ children }) {
       if (!/\S+@\S+\.\S+/.test(cleanEmail)) {
         throw new Error('Please enter a valid email address.');
       }
-      if (String(password || '').length < 6) {
+      if (targetRole === 'admin') {
+        if (String(password || '') !== ADMIN_ACCESS_PASSWORD) {
+          throw new Error('Incorrect admin password. Admin accounts require the admin password.');
+        }
+      } else if (String(password || '').length < 6) {
         throw new Error('Password must be at least 6 characters.');
       }
       return persistUser({
         id: `usr-${Date.now()}`,
         name: cleanName,
         email: cleanEmail,
-        role: normalizeRole(role),
+        role: targetRole,
       });
     },
     [persistUser],
@@ -103,8 +111,10 @@ export function AuthProvider({ children }) {
 
   const demoLogin = useCallback(
     (role = 'user') => {
-      const target = DEMO_ACCOUNTS[normalizeRole(role)];
-      return persistUser({ ...target });
+      if (normalizeRole(role) === 'admin') {
+        throw new Error('Admin access requires a password.');
+      }
+      return persistUser({ ...DEMO_USER_ACCOUNT });
     },
     [persistUser],
   );
@@ -129,9 +139,6 @@ export function AuthProvider({ children }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-/**
- * Access the current SnapBlueprint auth context.
- */
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) {

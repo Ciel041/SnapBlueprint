@@ -57,7 +57,7 @@ export default function AnalyticsCards({ summary = KPI_SUMMARY }) {
       badgeVariant: 'followup',
       badgeText: summary.pendingFollowUps.label,
       subText: 'Open queue',
-      onClick: () => navigate('/admin/follow-ups?status=needs-followup'),
+      onClick: () => navigate('/admin'),
     },
   ];
 

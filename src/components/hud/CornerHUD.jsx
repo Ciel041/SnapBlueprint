@@ -1,6 +1,7 @@
-import { Layers } from 'lucide-react';
+import { Layers, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTheme } from '../../context/ThemeContext.jsx';
 
 function formatIstClock() {
   try {
@@ -17,16 +18,15 @@ function formatIstClock() {
 }
 
 /**
- * Fixed 4-corner 3-Color Studio HUD with live IST clock, 3D motion toggle, and Menu triggers.
+ * Zero-blur 4-corner Studio HUD with live clock, Light/Dark mode switch, Snap AI, and Menu triggers.
  */
 export default function CornerHUD({
   menuOpen = false,
   onToggleMenu,
   onOpenSnapModal,
-  ambientMotion = true,
-  onToggleAmbient,
 }) {
   const [clock, setClock] = useState(formatIstClock);
+  const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
     const id = setInterval(() => setClock(formatIstClock()), 15000);
@@ -46,26 +46,19 @@ export default function CornerHUD({
             <Layers size={16} strokeWidth={2.4} style={{ color: 'var(--c-cobalt)' }} />
             <span className="studio-hud__wordmark">SnapBlueprint</span>
           </Link>
-          <button
-            type="button"
-            className="studio-hud__wave-btn"
-            onClick={onToggleAmbient}
-            title={ambientMotion ? 'Pause ambient 3D motion' : 'Enable ambient 3D motion'}
-            aria-label={ambientMotion ? 'Pause ambient 3D motion' : 'Enable ambient 3D motion'}
-            aria-pressed={ambientMotion}
-          >
-            <svg width="18" height="14" viewBox="0 0 24 14" fill="none" aria-hidden="true">
-              <path
-                d={ambientMotion ? 'M2 7 Q 5 1, 8 7 T 14 7 T 20 7 L 22 7' : 'M2 7 L 22 7'}
-                stroke={ambientMotion ? '#F2ECE1' : '#0047FF'}
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
         </div>
 
         <div className="studio-hud__actions">
+          <button
+            type="button"
+            className="playful-theme-btn"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {isDark ? <Sun size={14} /> : <Moon size={14} />}
+            <span className="studio-hud__hide-sm">{isDark ? 'LIGHT' : 'DARK'}</span>
+          </button>
           <button type="button" className="studio-hud__pill" onClick={onOpenSnapModal}>
             SNAP A SITE
           </button>
@@ -75,19 +68,19 @@ export default function CornerHUD({
             onClick={onToggleMenu}
             aria-expanded={menuOpen}
           >
-            {menuOpen ? 'CLOSE MENU' : 'MENU'}
+            {menuOpen ? 'CLOSE' : 'MENU'}
           </button>
         </div>
       </div>
 
       <div className="studio-hud__row">
         <div className="studio-hud__chip studio-hud__hide-sm">
-          <span>STEP-BY-STEP WEB ENGINE</span>
+          <span>PLAYFUL WEB ENGINE</span>
           <span>/ EST. 2026</span>
         </div>
 
         <div className="studio-hud__scroll" style={{ marginLeft: 'auto' }}>
-          <span className="studio-hud__hide-sm">SCROLL DOWN TO DISCOVER</span>
+          <span className="studio-hud__hide-sm">SCROLL DOWN TO PLAY</span>
           <span className="studio-hud__sq" aria-hidden="true" />
         </div>
       </div>

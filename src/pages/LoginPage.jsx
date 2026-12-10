@@ -1,32 +1,36 @@
-import { Eye, EyeOff, ShieldCheck, User } from 'lucide-react';
+import { Eye, EyeOff, Lock, Moon, Sun, User } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import BrandLogo from '../components/common/BrandLogo.jsx';
 import Button from '../components/common/Button.jsx';
 import Card from '../components/common/Card.jsx';
-import HybridWebGLStage from '../components/webgl/HybridWebGLStage.jsx';
-import SectionDepthTransition from '../components/webgl/SectionDepthTransition.jsx';
 import { TAGLINE } from '../config/brandConfig.js';
 import { useAuth } from '../context/AuthContext.jsx';
-import '../styles/hybrid3d.css';
+import { useTheme } from '../context/ThemeContext.jsx';
 
 const ROLE_HOME = { admin: '/admin', user: '/learn' };
 
 /**
- * Centered authentication card with Login/Sign-Up toggle and one-click Demo logins.
+ * Centered authentication card with password-protected Admin access,
+ * Learner demo login, and Light/Dark mode toggle.
  */
 export default function LoginPage() {
+  const location = useLocation();
+  const initialRole = new URLSearchParams(location.search).get('role') === 'admin' ? 'admin' : 'user';
+
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(initialRole === 'admin' ? 'admin@snapblueprint.dev' : '');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('user');
+  const [role, setRole] = useState(initialRole);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
   const { login, signup, demoLogin } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const isSignup = mode === 'signup';
+  const isAdminRole = role === 'admin';
 
   const switchMode = (nextMode) => {
     setMode(nextMode);
@@ -44,17 +48,28 @@ export default function LoginPage() {
     }
   };
 
-  const handleDemo = (demoRole) => {
+  const handleLearnerDemo = () => {
     setError('');
-    const signedIn = demoLogin(demoRole);
+    const signedIn = demoLogin('user');
     navigate(ROLE_HOME[signedIn.role], { replace: true });
   };
 
   return (
-    <div className="sb-login-page hybrid-stage-wrapper tex-paper">
-      <HybridWebGLStage variant="login" />
-      <SectionDepthTransition className="sb-login-card hybrid-foreground" style={{ margin: '0 auto' }}>
-        <Card padding="lg" className="surface-glass-white">
+    <div className="sb-login-page tex-paper" style={{ position: 'relative' }}>
+      <div style={{ position: 'fixed', top: 18, right: 18, zIndex: 20 }}>
+        <button
+          type="button"
+          className="playful-theme-btn"
+          onClick={toggleTheme}
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {isDark ? <Sun size={14} /> : <Moon size={14} />}
+          <span>{isDark ? 'LIGHT' : 'DARK'}</span>
+        </button>
+      </div>
+
+      <div className="sb-login-card" style={{ margin: '0 auto', position: 'relative', zIndex: 2 }}>
+        <Card padding="lg">
           <div className="sb-login-brand">
             <BrandLogo size="lg" />
             <p className="sb-login-tagline">{TAGLINE}</p>
@@ -76,73 +91,101 @@ export default function LoginPage() {
           </div>
 
           <form className="sb-form" onSubmit={handleSubmit} noValidate>
-            {isSignup && (
-              <div className="sb-field">
-                <label className="sb-label" htmlFor="auth-name">Full Name</label>
-                <input id="auth-name" className="sb-input" type="text" placeholder="Alex Morgan"
-                  value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
-              </div>
-            )}
-
-            <div className="sb-field">
-              <label className="sb-label" htmlFor="auth-email">Email Address</label>
-              <input id="auth-email" className="sb-input" type="email" placeholder="you@example.com"
-                value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
-            </div>
-
-            <div className="sb-field">
-              <label className="sb-label" htmlFor="auth-password">Password</label>
-              <div className="sb-input-wrap">
-                <input id="auth-password" className="sb-input sb-input--with-action"
-                  type={showPassword ? 'text' : 'password'} placeholder="Minimum 6 characters"
-                  value={password} onChange={(e) => setPassword(e.target.value)}
-                  autoComplete={isSignup ? 'new-password' : 'current-password'} />
-                <button type="button" className="sb-input-action"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}>
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
-            </div>
-
             <div className="sb-field">
               <span className="sb-label">Workspace Role</span>
               <div className="sb-segmented" style={{ marginBottom: 0 }}>
-                {[{ id: 'user', label: 'Learner' }, { id: 'admin', label: 'Admin' }].map((opt) => (
-                  <button key={opt.id} type="button" onClick={() => setRole(opt.id)}
-                    className={`sb-segmented__btn ${role === opt.id ? 'is-active' : ''}`}>
+                {[{ id: 'user', label: 'Learner' }, { id: 'admin', label: 'Admin (Password)' }].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setRole(opt.id);
+                      setError('');
+                      if (opt.id === 'admin' && !email) setEmail('admin@snapblueprint.dev');
+                    }}
+                    className={`sb-segmented__btn ${role === opt.id ? 'is-active' : ''}`}
+                  >
                     {opt.label}
                   </button>
                 ))}
               </div>
             </div>
 
+            {isSignup && (
+              <div className="sb-field">
+                <label className="sb-label" htmlFor="auth-name">Full Name</label>
+                <input
+                  id="auth-name"
+                  className="sb-input"
+                  type="text"
+                  placeholder="Alex Morgan"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  autoComplete="name"
+                />
+              </div>
+            )}
+
+            <div className="sb-field">
+              <label className="sb-label" htmlFor="auth-email">Email Address</label>
+              <input
+                id="auth-email"
+                className="sb-input"
+                type="email"
+                placeholder={isAdminRole ? 'admin@snapblueprint.dev' : 'you@example.com'}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+              />
+            </div>
+
+            <div className="sb-field">
+              <label className="sb-label" htmlFor="auth-password">
+                {isAdminRole ? 'Admin Access Password' : 'Password'}
+              </label>
+              <div className="sb-input-wrap">
+                <input
+                  id="auth-password"
+                  className="sb-input sb-input--with-action"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder={isAdminRole ? 'Enter admin password' : 'Minimum 6 characters'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete={isSignup ? 'new-password' : 'current-password'}
+                />
+                <button
+                  type="button"
+                  className="sb-input-action"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+            </div>
+
             {error && <div className="sb-error-text" role="alert">{error}</div>}
 
             <Button type="submit" variant="primary" size="lg" fullWidth>
-              {isSignup ? 'Create Account' : 'Sign In'}
+              {isAdminRole && <Lock size={15} />}
+              <span>{isAdminRole ? 'Unlock Admin Console' : isSignup ? 'Create Account' : 'Sign In'}</span>
             </Button>
           </form>
 
-          <div className="sb-divider">or continue instantly</div>
+          <div className="sb-divider">or try as a learner</div>
 
-          <div className="sb-demo-grid">
-            <Button variant="secondary" size="md" onClick={() => handleDemo('admin')}>
-              <ShieldCheck size={16} />
-              <span>Login as Admin</span>
-            </Button>
-            <Button variant="secondary" size="md" onClick={() => handleDemo('user')}>
-              <User size={16} />
-              <span>Login as User</span>
-            </Button>
-          </div>
+          <Button variant="secondary" size="md" fullWidth onClick={handleLearnerDemo}>
+            <User size={16} />
+            <span>Continue as Demo Learner</span>
+          </Button>
+
           <div style={{ textAlign: 'center', marginTop: 14 }}>
             <Link to="/" style={{ fontFamily: 'var(--font-hud)', fontSize: 11, color: 'var(--text-secondary)', textDecoration: 'underline' }}>
               ← BACK TO STUDIO SHOWCASE
             </Link>
           </div>
         </Card>
-      </SectionDepthTransition>
+      </div>
     </div>
   );
 }
