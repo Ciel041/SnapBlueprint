@@ -1,0 +1,433 @@
+/* === Blueprint Gallery & Hero === */
+.sb-gallery-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sb-gallery-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.sb-gallery-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.sb-gallery-hero__title {
+  margin: 10px 0 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.sb-gallery-hero__sub {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.sb-gallery-hero__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.sb-gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sb-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sb-blueprint-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+}
+
+.sb-blueprint-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sb-blueprint-card__title {
+  margin: 8px 0 6px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sb-blueprint-card__desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.sb-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sb-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+}
+
+.sb-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--bg-surface-muted);
+  overflow: hidden;
+}
+
+.sb-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--accent-primary);
+}
+
+/* === Website-in-a-Website Workspace === */
+.sb-workspace-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sb-workspace-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background-color: var(--studio-cream);
+  border: 1px solid var(--border-ink);
+}
+
+.sb-workspace-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sb-workspace-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sb-mobile-tabs {
+  display: none;
+}
+
+.sb-workspace-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.sb-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 580px;
+}
+
+/* === Step Sidebar Pane === */
+.sb-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sb-step-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sb-step-btn.is-active {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-soft);
+}
+
+.sb-step-btn__num {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--border-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background-color: var(--studio-cream);
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.sb-step-btn__num.is-done {
+  background-color: var(--status-emerald-bg);
+  color: var(--status-emerald-text);
+}
+
+.sb-step-btn__meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.sb-step-btn__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-step-btn__cat {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.sb-swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.sb-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.sb-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.sb-hint-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* === Code Editor Pane === */
+.sb-pane-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sb-file-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-muted);
+}
+
+.sb-file-tab {
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+}
+
+.sb-file-tab.is-active {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.sb-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sb-editor-body {
+  display: flex;
+  flex: 1;
+  min-height: 440px;
+  margin-top: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.sb-editor-gutter {
+  width: 40px;
+  padding: 12px 6px;
+  background-color: var(--bg-canvas);
+  border-right: 1px solid var(--border-subtle);
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  user-select: none;
+  overflow: hidden;
+}
+
+.sb-editor-textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 440px;
+  padding: 12px;
+  border: none;
+  resize: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  outline: none;
+}
+
+/* === Live Preview Pane === */
+.sb-preview-stage {
+  flex: 1;
+  min-height: 460px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  overflow: auto;
+}
+
+.sb-preview-frame-wrap {
+  max-width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: width var(--transition-base);
+  display: flex;
+}
+
+.sb-preview-iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  border: none;
+  background-color: #FFFFFF;
+}
+
+/* === Responsive Breakpoints === */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .sb-workspace-grid {
+    grid-template-columns: 270px minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sb-workspace-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sb-pane--steps {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .sb-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-gallery-hero__actions {
+    align-items: flex-start;
+  }
+
+  .sb-mobile-tabs {
+    display: block;
+  }
+
+  .sb-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-pane.is-mobile-hidden {
+    display: none;
+  }
+}
